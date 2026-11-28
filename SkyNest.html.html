@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyNest — комфортное проживание</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#102b55;background:#f7faff}
+a{text-decoration:none;color:inherit}
+.container{width:92%;max-width:1200px;margin:auto}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0001}
+nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:#08316b}
+.logo small{display:block;font-size:11px;font-weight:normal}
+.links{display:flex;gap:25px}
+.links a{font-size:14px;font-weight:bold}
+.links a:hover{color:#0871e8}
+.btn{display:inline-block;background:#0862d8;color:white;padding:13px 22px;border-radius:30px;border:0;font-weight:bold;cursor:pointer}
+.btn:hover{background:#034aab}
+.outline{background:white;color:#0862d8;border:1px solid #0862d8}
+.menu{display:none;background:none;border:0;font-size:28px}
+.hero{min-height:390px;background:linear-gradient(90deg,#061d40eF,#061d4070),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;display:flex;align-items:center}
+.hero-content{max-width:600px;padding:65px 0}
+.hero h1{font-size:55px;line-height:1.1;margin:15px 0}
+.hero h2{font-size:23px;margin-bottom:12px}
+.hero p{font-size:17px;margin-bottom:25px}
+section{padding:65px 0}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:34px;color:#082c61;margin-bottom:8px}
+.heading p{color:#61738c}
+.layout{display:grid;grid-template-columns:1fr 310px;gap:22px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 7px 25px #12345b16}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-content{padding:17px}
+.card h3{margin-bottom:8px}
+.card p{font-size:14px;color:#64758d;min-height:45px;margin-bottom:12px}
+.price{font-size:20px;font-weight:bold;color:#0862d8;margin-bottom:12px}
+.booking{background:#082b5d;color:white;padding:22px;border-radius:17px}
+.booking h2{font-size:23px;margin-bottom:8px}
+.booking p{font-size:13px;color:#d5e5ff;margin-bottom:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5e1f2;border-radius:8px;margin-bottom:12px;font-size:14px}
+.booking label{font-size:12px;display:block;margin-bottom:5px}
+.booking .btn{width:100%;background:#1675ed}
+.amenities{margin-top:25px;background:#e2edff;padding:23px;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center}
+.amenity{font-weight:bold;font-size:13px}
+.amenity span{display:block;font-size:28px;margin-bottom:7px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.about h2{font-size:34px;margin-bottom:15px}
+.about p{color:#61738c;margin-bottom:12px;line-height:1.7}
+.features{padding-left:20px;line-height:2}
+.services{background:#edf4ff}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:white;padding:25px;border-radius:15px}
+.service span{font-size:30px}
+.service h3{margin:10px 0}
+.service p{color:#61738c;font-size:14px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{background:white;padding:25px;border-radius:16px;box-shadow:0 7px 25px #12345b16}
+.price-card h3{font-size:23px}
+.price-card .amount{font-size:30px;color:#0862d8;font-weight:bold;margin:15px 0}
+.price-card ul{padding-left:20px;line-height:2;color:#61738c;margin-bottom:20px}
+.contacts{background:#edf4ff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-card{background:white;padding:25px;border-radius:16px}
+.contact-card p{margin:14px 0;color:#526783}
+footer{background:#061d40;color:white;padding:35px 0}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+footer p,footer a{color:#d2e1f7;font-size:14px}
+footer h3{margin-bottom:12px}
+.footer-links{display:flex;flex-wrap:wrap;gap:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:white;padding:30px;border-radius:16px;max-width:450px;width:100%;position:relative}
+.modal-content h2{margin-bottom:12px}
+.modal-content p{color:#526783;margin:12px 0 20px}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:27px;cursor:pointer}
+#message{position:fixed;bottom:20px;right:20px;background:#082b5d;color:white;padding:16px 20px;border-radius:12px;display:none;z-index:30;max-width:350px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.booking{max-width:100%}
+.rooms{grid-template-columns:repeat(2,1fr)}
+.amenities{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+.menu{display:block}
+.links{display:none;position:absolute;top:75px;left:0;width:100%;background:white;padding:20px;flex-direction:column}
+.links.open{display:flex}
+nav>.btn{display:none}
+.hero h1{font-size:40px}
+.rooms,.service-grid,.price-grid,.about,.contact-grid,.footer-grid{grid-template-columns:1fr}
+.amenities{grid-template-columns:repeat(2,1fr)}
+.card img{height:210px}
+.about img{height:230px}
+section{padding:45px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container">
+<a href="#home" class="logo">⌂ SkyNest<small>Co-Living Spaces</small></a>
+<button class="menu" id="menu">☰</button>
+<div class="links" id="links">
+<a href="#home">Главная</a>
+<a href="#rooms">Комнаты</a>
+<a href="#services">Услуги</a>
+<a href="#amenities">Преимущества</a>
+<a href="#prices">Цены</a>
+<a href="#contacts">Контакты</a>
+</div>
+<a href="#booking" class="btn">Забронировать</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-content">
+<h1>SkyNest<br>Co-Living Spaces</h1>
+<h2>Живите. Общайтесь. Принадлежите.</h2>
+<p>Современное и доступное жильё для студентов, специалистов и путешественников.</p>
+<a href="#rooms" class="btn">Посмотреть комнаты →</a>
+</div>
+</section>
+
+<section id="rooms">
+<div class="container">
+<div class="heading">
+<h2>Наши комнаты</h2>
+<p>Выберите подходящий вариант проживания</p>
+</div>
+<div class="layout">
+<div>
+<div class="rooms">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700" alt="Одноместная комната">
+<div class="card-content">
+<h3>Одноместная комната</h3>
+<p>Уютная личная комната для одного человека.</p>
+<div class="price">$650 / месяц</div>
+<button class="btn outline details" data-title="Одноместная комната" data-price="$650 в месяц" data-desc="Личная уютная комната с кроватью, мебелью и рабочей зоной.">Подробнее</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700" alt="Общая комната">
+<div class="card-content">
+<h3>Общая комната</h3>
+<p>Доступное проживание и новые знакомства.</p>
+<div class="price">$450 / месяц</div>
+<button class="btn outline details" data-title="Общая комната" data-price="$450 в месяц" data-desc="Комфортное совместное проживание с общей зоной отдыха.">Подробнее</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700" alt="Отдельная студия">
+<div class="card-content">
+<h3>Отдельная студия</h3>
+<p>Собственное пространство и приватность.</p>
+<div class="price">$850 / месяц</div>
+<button class="btn outline details" data-title="Отдельная студия" data-price="$850 в месяц" data-desc="Отдельная студия для комфортного и независимого проживания.">Подробнее</button>
+</div>
+</div>
+
+</div>
+
+<div class="amenities" id="amenities">
+<div class="amenity"><span>📶</span>Бесплатный Wi-Fi</div>
+<div class="amenity"><span>🍽️</span>Общая кухня</div>
+<div class="amenity"><span>🧺</span>Прачечная</div>
+<div class="amenity"><span>🛋️</span>Зона отдыха</div>
+<div class="amenity"><span>🛡️</span>Безопасность</div>
+</div>
+</div>
+
+<aside class="booking" id="booking">
+<h2>Забронировать проживание</h2>
+<p>Заполните форму, и мы свяжемся с вами.</p>
+<form id="bookingForm">
+<label>Ваше имя</label>
+<input name="name" placeholder="Введите имя" required minlength="2">
+<label>Номер телефона</label>
+<input name="phone" type="tel" placeholder="+998 90 123 45 67" required>
+<label>Выберите комнату</label>
+<select name="room" id="room" required>
+<option value="">Выберите вариант</option>
+<option>Одноместная комната — $650</option>
+<option>Общая комната — $450</option>
+<option>Отдельная студия — $850</option>
+</select>
+<label>Дата заезда</label>
+<input name="date" id="date" type="date" required>
+<label>Комментарий</label>
+<textarea name="comment" placeholder="Дополнительные пожелания"></textarea>
+<button class="btn" type="submit">Отправить заявку →</button>
+</form>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000" alt="Интерьер SkyNest">
+<div>
+<h2>Больше, чем просто жильё</h2>
+<p>SkyNest — это современное пространство, где комфортное проживание сочетается с общением, удобством и новыми знакомствами.</p>
+<p>Мы создаём дружелюбную атмосферу, в которой каждый может чувствовать себя как дома.</p>
+<ul class="features">
+<li>Комфортные комнаты</li>
+<li>Удобное расположение</li>
+<li>Общие пространства</li>
+<li>Поддержка жильцов</li>
+</ul>
+<a href="#booking" class="btn">Оставить заявку</a>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+<div class="heading">
+<h2>Наши услуги</h2>
+<p>Всё необходимое для повседневной жизни</p>
+</div>
+<div class="service-grid">
+<div class="service"><span>📶</span><h3>Быстрый Wi-Fi</h3><p>Работайте, учитесь и оставайтесь на связи.</p></div>
+<div class="service"><span>🍳</span><h3>Общая кухня</h3><p>Готовьте любимые блюда в удобной кухне.</p></div>
+<div class="service"><span>🧺</span><h3>Прачечная</h3><p>Удобное место для стирки вещей.</p></div>
+<div class="service"><span>🛋️</span><h3>Зона отдыха</h3><p>Отдыхайте и общайтесь с другими жильцами.</p></div>
+<div class="service"><span>💻</span><h3>Рабочее место</h3><p>Удобное пространство для учёбы и работы.</p></div>
+<div class="service"><span>🛡️</span><h3>Безопасность</h3><p>Комфортные условия для проживания.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prices">
+<div class="container">
+<div class="heading">
+<h2>Пакеты проживания</h2>
+<p>Выберите подходящий уровень комфорта</p>
+</div>
+<div class="price-grid">
+<div class="price-card">
+<h3>Basic</h3>
+<div class="amount">$450 / месяц</div>
+<ul><li>Общая комната</li><li>Бесплатный Wi-Fi</li><li>Общая кухня</li></ul>
+<button class="btn outline choose" data-room="Общая комната — $450">Выбрать пакет</button>
+</div>
+<div class="price-card">
+<h3>Standard</h3>
+<div class="amount">$650 / месяц</div>
+<ul><li>Одноместная комната</li><li>Wi-Fi и прачечная</li><li>Общие зоны</li></ul>
+<button class="btn choose" data-room="Одноместная комната — $650">Выбрать пакет</button>
+</div>
+<div class="price-card">
+<h3>Premium</h3>
+<div class="amount">$850 / месяц</div>
+<ul><li>Отдельная студия</li><li>Все удобства</li><li>Больше приватности</li></ul>
+<button class="btn outline choose" data-room="Отдельная студия — $850">Выбрать пакет</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contacts" id="contacts">
+<div class="container">
+<div class="heading">
+<h2>Свяжитесь с нами</h2>
+<p>Мы готовы ответить на ваши вопросы</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Контактная информация</h3>
+<p>✉️ hello@skynest.com</p>
+<p>☎️ +1 (555) 123-4567</p>
+<p>📍 123 Cozy Lane, New York, NY</p>
+<a class="btn" href="#booking">Забронировать</a>
+</div>
+<div class="contact-card">
+<h3>Задать вопрос</h3>
+<form id="contactForm">
+<input id="contactName" placeholder="Ваше имя" required>
+<input id="contactEmail" type="email" placeholder="Ваш Email" required>
+<textarea id="contactText" placeholder="Ваше сообщение" required></textarea>
+<button class="btn" type="submit">Отправить сообщение</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-grid">
+<div><h2>⌂ SkyNest</h2><p>Co-Living Spaces</p><p>Живите. Общайтесь. Принадлежите.</p></div>
+<div><h3>Контакты</h3><p>hello@skynest.com</p><p>+1 (555) 123-4567</p><p>New York, NY</p></div>
+<div><h3>Быстрые ссылки</h3>
+<div class="footer-links">
+<a href="#home">Главная</a>
+<a href="#rooms">Комнаты</a>
+<a href="#services">Услуги</a>
+<a href="#prices">Цены</a>
+<a href="#contacts">Контакты</a>
+</div>
+</div>
+</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close" id="close">×</button>
+<h2 id="modalTitle"></h2>
+<strong id="modalPrice"></strong>
+<p id="modalDesc"></p>
+<button class="btn" id="modalBook">Забронировать</button>
+</div>
+</div>
+
+<div id="message"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function notify(text){
+const box=$('message');
+box.textContent=text;
+box.style.display='block';
+setTimeout(()=>box.style.display='none',4500);
+}
+
+// Мобильное меню
+$('menu').onclick=()=> $('links').classList.toggle('open');
+document.querySelectorAll('.links a').forEach(a=>{
+a.onclick=()=> $('links').classList.remove('open');
+});
+
+// Минимальная дата заезда
+$('date').min=new Date().toISOString().split('T')[0];
+
+// Подробнее о комнатах
+let selectedRoom='';
+document.querySelectorAll('.details').forEach(button=>{
+button.onclick=()=>{
+selectedRoom=button.dataset.title;
+$('modalTitle').textContent=selectedRoom;
+$('modalPrice').textContent=button.dataset.price;
+$('modalDesc').textContent=button.dataset.desc;
+$('modal').classList.add('show');
+};
+});
+
+$('close').onclick=()=> $('modal').classList.remove('show');
+$('modal').onclick=e=>{
+if(e.target===$('modal')) $('modal').classList.remove('show');
+};
+
+$('modalBook').onclick=()=>{
+const option=[...$('room').options].find(o=>o.text.startsWith(selectedRoom));
+if(option) $('room').value=option.value;
+$('modal').classList.remove('show');
+$('booking').scrollIntoView({behavior:'smooth'});
+};
+
+// Выбор пакета
+document.querySelectorAll('.choose').forEach(button=>{
+button.onclick=()=>{
+const option=[...$('room').options].find(o=>o.text.startsWith(button.dataset.room.split(' — ')[0]));
+if(option) $('room').value=option.value;
+$('booking').scrollIntoView({behavior:'smooth'});
+notify('Пакет выбран! Заполните форму бронирования.');
+};
+});
+
+// Бронирование
+$('bookingForm').onsubmit=e=>{
+e.preventDefault();
+if(!e.target.reportValidity())return;
+
+const data=Object.fromEntries(new FormData(e.target));
+const requests=JSON.parse(localStorage.getItem('skynestRequests')||'[]');
+requests.push({...data,dateCreated:new Date().toISOString()});
+localStorage.setItem('skynestRequests',JSON.stringify(requests));
+
+notify('Спасибо, '+data.name+'! Ваша заявка сохранена в браузере.');
+e.target.reset();
+};
+
+// Форма обратной связи
+$('contactForm').onsubmit=e=>{
+e.preventDefault();
+const name=$('contactName').value;
+const email=$('contactEmail').value;
+const text=$('contactText').value;
+
+const subject=encodeURIComponent('Вопрос по SkyNest');
+const body=encodeURIComponent(
+'Имя: '+name+'\nEmail: '+email+'\nСообщение: '+text
+);
+
+window.location.href='mailto:hello@skynest.com?subject='+subject+'&body='+body;
+};
+</script>
+
+</body>
+</html>
